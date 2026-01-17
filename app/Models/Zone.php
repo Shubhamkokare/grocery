@@ -10,9 +10,13 @@ class Zone extends Model
     protected $fillable = [
         'name',
         'status',
+        'polygon',
         'latitude',
         'longitude'
         
         ];
-    
+    protected $casts = [
+    'polygon' => 'array',
+];
+
 }
