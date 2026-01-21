@@ -1,11 +1,16 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Filament\Resources\Shops\Schemas\ShopForm;
+use App\Models\Order_items;
+use App\Models\shop;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 use App\Models\Vendor;
 use App\Models\Account;
 use App\Models\Order;
+use App\Models\Product;
+use Illuminate\Support\Facades\DB;
 
 
 class VendorController extends Controller
@@ -82,7 +87,12 @@ class VendorController extends Controller
     public function dashboard()
     {
         $vendor = \App\Models\Vendor::find(session('vendor_id'));
-        return view('vendor.dashboard', compact('vendor'));
+            $productCount = Product::where('vendor_id', $vendor->id)->count();
+            $soldCount = Order_items::join('products', 'order_items.product_id', '=', 'products.id')
+            ->where('products.vendor_id', $vendor->id)
+            ->sum('order_items.quantity');
+         $shops = shop::where('vendor_id', $vendor->id)->count();
+        return view('vendor.dashboard', compact('vendor', 'productCount','soldCount','shops'));
     }
     public function profile()
     {
@@ -186,4 +196,73 @@ public function sale()
 
     return back()->with('success', 'Order marked as packed');
 }
+
+
+
+public function saleproduct(Request $request)
+{
+    $vendor = \App\Models\Vendor::find(session('vendor_id'));
+
+    $productCount = Product::where('vendor_id', $vendor->id)->count();
+
+    $query = Order_items::select(
+            'product_id',
+            DB::raw('SUM(quantity) as total_quantity'),
+            DB::raw('SUM(total) as total_amount')
+        )
+        ->whereHas('product', function ($q) use ($vendor) {
+            $q->where('vendor_id', $vendor->id);
+        });
+
+    // ✅ DATE FILTER
+    if ($request->filled('start_date') && $request->filled('end_date')) {
+        $query->whereBetween('created_at', [
+            $request->start_date . ' 00:00:00',
+            $request->end_date . ' 23:59:59'
+        ]);
+    }
+
+    $orderItems = $query
+        ->groupBy('product_id')
+        ->with('product')
+        ->get();
+
+    return view('vendor.salereport', compact(
+        'vendor',
+        'productCount',
+        'orderItems'
+    ));
+}
+
+public function ShopList(Request $request)
+{
+    $vendor = Vendor::where('id', session('vendor_id'))->first();
+
+    $startDate = $request->start_date;
+    $endDate   = $request->end_date;
+
+    $shops = Shop::leftJoin('order', 'shops.id', '=', 'order.shop_id')
+        ->where('shops.vendor_id', $vendor->id)
+        ->when($startDate && $endDate, function ($query) use ($startDate, $endDate) {
+            $query->whereBetween(DB::raw('DATE(order.created_at)'), [
+                $startDate,
+                $endDate
+            ]);
+        })
+        ->select(
+            'shops.id',
+            'shops.shop_name',
+            DB::raw('COALESCE(SUM(order.total_amount), 0) as total_sale_amount')
+        )
+        ->groupBy('shops.id', 'shops.shop_name')
+        ->get();
+
+    return view('vendor.shoplist', compact(
+        'vendor',
+        'shops',
+        'startDate',
+        'endDate'
+    ));
+}
+
 }

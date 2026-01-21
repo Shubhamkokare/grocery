@@ -7,8 +7,7 @@
 </head>
 <body class="bg-gray-100">
 
-@include('customer.header')
-
+ 
 <div class="max-w-4xl mx-auto mt-8 px-4">
 
     <!-- Header -->

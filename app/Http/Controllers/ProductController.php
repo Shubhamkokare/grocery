@@ -10,6 +10,8 @@ use App\Models\Product;
 use App\Models\shop;
 use App\Models\Cart;
 use App\Models\Address;
+use App\Models\Order;
+use App\Models\Order_items;
 
 
 use Illuminate\Support\Facades\Storage;
@@ -92,6 +94,7 @@ public function AddProduct(Request $request)
         'description' => 'nullable|string',
         'image'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
+
 
     // ✅ FIND PRODUCT
     $product = Product::findOrFail($id);
@@ -246,6 +249,25 @@ public function showCart()
         'quantity' => $cart->quantity
     ]);
 }
+ public function orderDetails($id)
+ {
+    $order = Order::with('items.product')->findOrFail($id);
 
-
-}
+    return view('customer.ordersDetels', compact('order'));
+ }
+ public function orderCancel($id)
+ {
+    $order = Order::findOrFail($id);
+    $order->order_status ='canceled';
+    $order->save();
+   foreach($order->items as $item)
+    {
+        $product_id =$item->product_id;
+        $quantity = $item->quantity;
+        $product = Product::find($product_id);
+        $product->quantity+=$quantity;
+        $product->save();
+    }
+    return redirect()->back()->with('success','order canceled successfully');
+    }    
+ }

@@ -24,7 +24,9 @@ Route::middleware([
     Route::post('/vendor/send-otp', [VendorController::class, 'sendOtp'])->name('vendor.send.otp');
     Route::post('/vendor/verify-otp', [VendorController::class, 'verifyOtp'])->name('vendor.verify.otp');
 
-     Route::GET('/vendor/dashboard', [VendorController::class, 'dashboard'])->name('vendor.dashboard');
+Route::middleware('vendor')->group(function () {
+    Route::GET('/vendor/dashboard', [VendorController::class, 'dashboard'])->name('vendor.dashboard');
+     Route::GET('/vendor/saleproduct', [VendorController::class, 'saleproduct'])->name('vendor.saleproduct');
     Route::get('/vendor/profile', [VendorController::class, 'profile'])->name('vendor.profile');
      Route::get('/vendor/logout', [VendorController::class, 'logout'])->name('vendor.logout');
      Route::GET('/vendor/AddProduct', [ProductController::class, 'ShowProduct'])->name('show.product');
@@ -36,16 +38,17 @@ Route::middleware([
     Route::get('/vendor/account', [VendorController::class, 'account'])->name(name: 'vendor.Account');
     Route::get('/vendor/sale',[VendorController::class,'sale'])->name('vendor.sale');
      Route::post('/vendor/property/update', [VendorController::class, 'updateProfile'])->name('vendor.profile.update');
-Route::post( '/vendor/order/{order}/pack',  [VendorController::class, 'markAsPacked'])->name('vendor.order.pack');
+    Route::post( '/vendor/order/{order}/pack',  [VendorController::class, 'markAsPacked'])->name('vendor.order.pack');
+    Route::get( '/vendor/ShopList',  [VendorController::class, 'ShopList'])->name('vendor.Shops');
+});
    
-   
-
-
-//custome
-   Route::get('/customer/Login',[CustomerController::class,'customerLogin'])->name('customer.login');
+Route::get('/customer/Login',[CustomerController::class,'customerLogin'])->name('customer.login');
    Route::get('/customer/register',[CustomerController::class,'customerregister'])->name('customer.register');
    Route::post('/customer/send-otp', [CustomerController::class, 'sendOtp'])->name('customer.send.otp');
    Route::post('/customer/verify-otp', [CustomerController::class, 'verifyOtp'])->name('customer.verify.otp');
+
+//custome
+Route::middleware('customer')->group(function () {   
    Route::get('/products/{id}/products', [ProductController::class, 'showProducts'])->name('category.product');
    Route::get('/shop/{shop_id}/category/{category_id}',  [ProductController::class, 'shopCategoryProducts'])->name('ShopCategoryProduct');
    Route::post('/addtocart',  action: [ProductController::class, 'addToCart'])->name('addtocart');
@@ -60,7 +63,9 @@ Route::post( '/vendor/order/{order}/pack',  [VendorController::class, 'markAsPac
    Route::get('/My/{id}/orderDeteles',[CustomerController::class,'orderDeteles'])->name('customer.orderDeteles');
    Route::get('/My/editAddress',[CustomerController::class,'editAddress'])->name('customer.editAddress');
    Route::post('/save-order', [PaymentController::class, 'saveOrder'])->name('order.save');
-    
+   Route::get('/order-details/{id}',[ProductController::class,'orderDetails'])->name('order.details');
+   Route::get('/order-Cancel/{id}',[ProductController::class,'orderCancel'])->name('order.Cancel');
+});
 
 
    ///admin

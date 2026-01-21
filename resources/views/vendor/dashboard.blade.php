@@ -119,6 +119,34 @@
                class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700">
              Add Product            </a>
         </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+    <!-- Total Products -->
+    <div class="bg-indigo-100 p-6 rounded-xl shadow">
+        <h3 class="text-lg font-semibold text-indigo-700">Total Products</h3>
+        <p class="text-3xl font-bold text-indigo-800 mt-2">
+            {{ $productCount }}
+        </p>
+    </div>
+     <!-- Total Products -->
+      <a href="{{ route('vendor.saleproduct') }}">
+    <div class="bg-indigo-100 p-6 rounded-xl shadow">
+        <h3 class="text-lg font-semibold text-indigo-700">Total Sale Product</h3>
+        <p class="text-3xl font-bold text-indigo-800 mt-2">
+            {{ $soldCount }}
+        </p>
+    </div>
+</a>
+ <!-- Total Shop -->
+      <a href="{{ route('vendor.Shops') }}">
+    <div class="bg-indigo-100 p-6 rounded-xl shadow">
+        <h3 class="text-lg font-semibold text-indigo-700">Total Shop</h3>
+        <p class="text-3xl font-bold text-indigo-800 mt-2">
+            {{ $shops }}
+        </p>
+    </div>
+</a>
+</div>
 
     </main>
 

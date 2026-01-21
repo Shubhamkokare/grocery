@@ -12,7 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+        'customer' => \App\Http\Middleware\CustomerAuth::class,
+        'vendor' => \App\Http\Middleware\VendorAuth::class,
+
+    ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

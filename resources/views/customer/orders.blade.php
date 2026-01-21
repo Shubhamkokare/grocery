@@ -57,6 +57,10 @@
                class="text-orange-600 font-semibold hover:underline">
                 View Details →
             </a>
+             <a href="{{ url('order-Cancel/'.$order->id) }}"
+               class="text-orange-600 font-semibold hover:underline">
+                Cancel
+            </a>
         </div>
 
     </div>

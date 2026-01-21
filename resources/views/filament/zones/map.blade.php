@@ -16,7 +16,7 @@ function zoneMap(polygonState) {
     return {
         map: null,
         drawingManager: null,
-        polygon: null,
+        polygon: null, 
 
         initMap() {
             this.map = new google.maps.Map(document.getElementById("map"), {
