@@ -59,6 +59,7 @@ Route::middleware('customer')->group(function () {
    Route::post('/create-razorpay-order', [PaymentController::class, 'createOrder']) ->name('razorpay.order');
    Route::get('/customer/logout',[CustomerController::class,'customerlogout'])->name('customer.logout');
    Route::get('/customer/Profile',[CustomerController::class,'editProfile'])->name('customer.profile');
+   Route::post('/customer/profile', [CustomerController::class, 'updateProfile'])->name('customer.profile.update');
    Route::get('/My/Orders',[CustomerController::class,'customerorders'])->name('customer.orders');
    Route::get('/My/{id}/orderDeteles',[CustomerController::class,'orderDeteles'])->name('customer.orderDeteles');
    Route::get('/My/editAddress',[CustomerController::class,'editAddress'])->name('customer.editAddress');

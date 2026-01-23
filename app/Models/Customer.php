@@ -12,6 +12,9 @@ class Customer extends Model
     'phone',
     'address',
     'email',
+    'longitude',
+    'latitude',
+
 
  ];
 }

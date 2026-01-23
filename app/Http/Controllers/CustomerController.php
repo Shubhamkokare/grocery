@@ -102,8 +102,33 @@ public function customerlogout()
 }
 public function editProfile()
 {
-    
+    $customer_id = Session::get('customer_id');
+    $customer = Customer::find($customer_id);
+
+    return view('customer.profile', compact('customer')); 
 }
+public function updateProfile(Request $request)
+{
+    $request->validate([
+        'latitude' => 'required|numeric',
+        'longitude' => 'required|numeric',
+    ]);
+
+    $customer = Customer::find(Session::get('customer_id'));
+
+    if (!$customer) {
+        return redirect()->back()->withErrors('Customer not found');
+    }
+
+    $customer->update([
+        'latitude' => $request->latitude,
+        'longitude' => $request->longitude,
+    ]);
+
+    return redirect()->back()->with('success', 'Location updated successfully');
+}
+
+
 public function customerorders()
 {
     $customer_id = Session::get('customer_id');
