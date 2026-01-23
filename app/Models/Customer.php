@@ -14,7 +14,5 @@ class Customer extends Model
     'email',
     'longitude',
     'latitude',
-
-
  ];
 }
