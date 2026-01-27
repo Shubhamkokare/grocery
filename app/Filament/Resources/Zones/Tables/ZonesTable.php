@@ -18,11 +18,7 @@ class ZonesTable
                 TextColumn::make('shop.shop_name')
                     ->label('Zone Name')
                     ->searchable()
-                    ->sortable(),
-                     TextColumn::make('polygon')
-                    ->label('location')
-                    ->searchable()
-                    ->sortable(),
+                    ->sortable(),                    
             ])
             ->recordActions([
                 ViewAction::make(),

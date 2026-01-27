@@ -5,7 +5,7 @@ namespace App\Filament\Resources\Shops\Schemas;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
-use App\Models\Zone;
+use App\Models\Vendor;
 
 class ShopForm
 {
@@ -16,12 +16,17 @@ class ShopForm
             TextInput::make('shop_name')
                 ->required()
                 ->maxLength(255),
-
-            Select::make('zone_id')
-                ->label('Zone')
-                ->options(Zone::pluck('name', 'id'))
+            TextInput::make('address')
+                ->required()
+                ->maxLength(255),
+                Select::make('vendor_id')
+                ->label('Vendor')
+                ->options(
+                    Vendor::pluck('name', 'id')->toArray()
+                )
                 ->searchable()
                 ->required(),
+            
         ]);
     }
 }

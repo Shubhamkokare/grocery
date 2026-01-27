@@ -23,7 +23,7 @@ class ZoneForm
                 ->required(),
 
             Hidden::make('polygon')
-                ->required()
+                ->required()    
                 ->dehydrated(),
 
             ViewField::make('map')
