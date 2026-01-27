@@ -23,15 +23,7 @@ class ShopsTable
                     ->label('Shop Name')
                     ->searchable()
                     ->sortable(),
-
-                Tables\Columns\TextColumn::make('owner_name')
-                    ->label('Owner Name')
-                    ->searchable(),
-
-                Tables\Columns\TextColumn::make('owner_number')
-                    ->label('Mobile Number'),
-
-                Tables\Columns\TextColumn::make('owner_address')
+                Tables\Columns\TextColumn::make('shop_address')
                     ->label('Address')
                     ->limit(30),
 

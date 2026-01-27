@@ -1,120 +1,255 @@
+<?php
+session_start();
+
+/* =========================
+   AJAX BACKEND HANDLER
+=========================*/
+if (isset($_POST['action'])) {
+
+    // SEND OTP
+    if ($_POST['action'] === 'send_otp') {
+        $mobile = $_POST['mobile'] ?? '';
+
+        if (strlen($mobile) !== 10) {
+            echo json_encode(['status' => 'error']);
+            exit;
+        }
+
+        // Generate 6 digit OTP
+        $otp = rand(100000, 999999);
+
+        // Store in session (for demo)
+        $_SESSION['otp'] = $otp;
+        $_SESSION['mobile'] = $mobile;
+
+        // 🔴 Here you can integrate SMS API
+        // example: sendSMS($mobile, $otp);
+
+        echo json_encode([
+            'status' => 'sent',
+            'otp' => $otp // remove this in production
+        ]);
+        exit;
+    }
+
+    // VERIFY OTP
+    if ($_POST['action'] === 'verify_otp') {
+        $userOtp = $_POST['otp'] ?? '';
+
+        if ($userOtp == ($_SESSION['otp'] ?? '')) {
+            unset($_SESSION['otp']);
+
+            echo json_encode([
+                'status' => 'verified',
+                'redirect' => 'dashboard.php'
+            ]);
+        } else {
+            echo json_encode(['status' => 'invalid']);
+        }
+        exit;
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>customer Login</title>
+<meta charset="UTF-8">
+<title>FreshMart Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <style>
-        #otpBox { display: none; }
-    </style>
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #1ea64b, #2ecc71);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.app {
+    width: 360px;
+    height: 640px;
+    background: #fff;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.header {
+    background: #22b455;
+    color: #fff;
+    padding: 40px 20px;
+    text-align: center;
+}
+.card { padding: 20px; }
+label { font-size: 14px; color: #444; }
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #b8e6a3;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+.otp { display: flex; gap: 8px; margin-top: 10px; }
+.otp input { text-align: center; font-size: 18px; }
+.link {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    cursor: pointer;
+}
+.success {
+    text-align: center;
+    font-size: 18px;
+    color: green;
+    margin-top: 50px;
+}
+.step { display: none; }
+.step.active { display: block; }
+</style>
 </head>
 
-<body class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-screen flex items-center justify-center">
+<body>
 
-<div class="backdrop-blur-lg bg-white/20 shadow-xl rounded-2xl p-10 w-96 border border-white/30">
+<div class="app">
 
-    <!-- Title -->
-    <h2 class="text-3xl font-extrabold text-white text-center mb-6 tracking-wide">
-        customer Login (OTP)
-    </h2>
+    <div class="header">
+        <h2>FreshMart</h2>
+        <p>Fresh Groceries & Dry Fruits</p>
+    </div>
 
-    <!-- Laravel Login Form -->
-    <form id="loginForm" action="#" method="POST">
-        @csrf
+    <!-- STEP 1 -->
+    <div class="card step active" id="step1">
+        <label>Mobile Number</label>
+        <input type="text" id="mobile" maxlength="10" placeholder="Enter 10 digit mobile number">
+        <button disabled id="sendOtpBtn">Send OTP →</button>
+    </div>
 
-        <!-- Phone Number -->
-        <label class="text-white font-medium">Phone Number</label>
-        <input type="text" id="phone" name="phone"
-               class="w-full mt-1 mb-4 p-3 rounded-lg bg-white/40 text-white placeholder-white/70
-                      border border-white/30 focus:ring-2 focus:ring-white outline-none"
-               placeholder="Enter phone number (10 digits)" required />
+    <!-- STEP 2 -->
+    <div class="card step" id="step2">
+        <label>Mobile Number</label>
+        <input type="text" id="mobilePreview" disabled>
+        <button id="confirmSendOtp">Send OTP →</button>
+    </div>
 
-        <button type="button"
-                id="sendOtpBtn"
-                class="w-full bg-white text-indigo-600 font-semibold py-3 rounded-lg hover:bg-gray-100 transition duration-200 shadow-lg">
-            Send OTP
-        </button>
-
-        <!-- OTP Input -->
-        <div id="otpBox" class="mt-6">
-            <label class="text-white font-medium">Enter OTP</label>
-            <input type="text" id="otp" name="otp"
-                   class="w-full mt-1 p-3 rounded-lg bg-white/40 text-white placeholder-white/70
-                          border border-white/30 focus:ring-2 focus:ring-white outline-none"
-                   placeholder="Enter OTP">
-
-            <button type="button"
-                    id="verifyOtpBtn"
-                    class="w-full mt-4 bg-green-500 text-white font-semibold py-3 rounded-lg hover:bg-green-600 transition duration-200 shadow-lg">
-                Verify OTP
-            </button>
+    <!-- STEP 3 -->
+    <div class="card step" id="step3">
+        <label>Enter OTP</label>
+        <div class="otp">
+            <input maxlength="1">
+            <input maxlength="1">
+            <input maxlength="1">
+            <input maxlength="1">
+            <input maxlength="1">
+            <input maxlength="1">
         </div>
+        <button disabled id="verifyBtn">Verify & Continue</button>
+        <span class="link" onclick="goToStep(1)">Change mobile number</span>
+    </div>
 
-    </form>
+    <!-- STEP 4 -->
+    <div class="card step" id="step4">
+        <div class="success">✅ OTP Verified Successfully</div>
+    </div>
 
-    <!-- Footer -->
-    <p class="text-center text-white/80 mt-4 text-sm">
-        Don’t have an account?
-        <a href="{{ route('customer.register') }}" class="underline font-semibold text-white">
-            Register Here
-        </a>
-    </p>
 </div>
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <script>
-    // SEND OTP USING AJAX
-    $("#sendOtpBtn").click(function () {
-        let phone = $("#phone").val();
+const sendOtpBtn = document.getElementById("sendOtpBtn");
+const confirmSendOtp = document.getElementById("confirmSendOtp");
+const mobileInput = document.getElementById("mobile");
+const mobilePreview = document.getElementById("mobilePreview");
+const otpInputs = document.querySelectorAll(".otp input");
+const verifyBtn = document.getElementById("verifyBtn");
 
-        if (phone.length !== 10) {
-            alert("Enter valid 10-digit phone number");
-            return;
+function goToStep(step) {
+    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+    document.getElementById("step" + step).classList.add("active");
+}
+
+// Enable button
+mobileInput.addEventListener("input", () => {
+    sendOtpBtn.disabled = mobileInput.value.length !== 10;
+});
+
+// STEP 1 → STEP 2
+sendOtpBtn.onclick = () => {
+    mobilePreview.value = mobileInput.value;
+    goToStep(2);
+};
+
+// STEP 2 → SEND OTP (Laravel route)
+confirmSendOtp.onclick = () => {
+    $.ajax({
+        url: "{{ route('customer.send.otp') }}",
+        type: "POST",
+        data: {
+            phone: mobileInput.value,
+            _token: "{{ csrf_token() }}"
+        },
+        success: function (res) {
+            if (res.status === "sent") {
+                alert("OTP Sent Successfully");
+                goToStep(3);
+                otpInputs[0].focus();
+            } else {
+                alert("Failed to send OTP");
+            }
         }
-
-        $.ajax({
-            url: "{{ route('customer.send.otp') }}",
-            type: "POST",
-            data: {
-                phone: phone,
-                _token: "{{ csrf_token() }}"
-            },
-            success: function (res) {
-                if (res.status === "sent") {
-                    alert("OTP sent successfully!");
-                    $("#otpBox").show();
-                } else {
-                    alert("Failed to send OTP");
-                }
-            }
-        });
     });
+};
 
-    // VERIFY OTP USING AJAX
-    $("#verifyOtpBtn").click(function () {
-        let otp = $("#otp").val();
+// OTP input handling
+otpInputs.forEach((input, index) => {
+    input.addEventListener("input", () => {
+        if (input.value && index < otpInputs.length - 1) {
+            otpInputs[index + 1].focus();
+        }
+        verifyBtn.disabled = [...otpInputs].some(i => !i.value);
+    });
+});
 
-        $.ajax({
-            url: "{{ route('customer.verify.otp') }}",
-            type: "POST",
-            data: {
-                otp: otp,
-                _token: "{{ csrf_token() }}"
-            },
-            success: function (res) {
-                if (res.status === "verified") {
-                    alert("OTP Verified!");
+// VERIFY OTP (Laravel route)
+verifyBtn.onclick = () => {
+    let otp = [...otpInputs].map(i => i.value).join('');
 
+    $.ajax({
+        url: "{{ route('customer.verify.otp') }}",
+        type: "POST",
+        data: {
+            otp: otp,
+            _token: "{{ csrf_token() }}"
+        },
+        success: function (res) {
+            if (res.status === "verified") {
+                goToStep(4);
+                setTimeout(() => {
                     window.location.href = res.redirect;
-                } else {
-                    alert("Invalid OTP, try again");
-                }
+                }, 1200);
+            } else {
+                alert("Invalid OTP");
             }
-        });
+        }
     });
+};
 </script>
 
 </body>

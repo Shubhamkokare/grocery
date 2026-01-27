@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Products\Pages;
 use App\Filament\Resources\Products\ProductResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use App\Models\Product;
 
 class ListProducts extends ListRecords
 {
@@ -15,5 +16,9 @@ class ListProducts extends ListRecords
         return [
             CreateAction::make(),
         ];
+    }
+    public function getProducts()
+    {
+    return Product::query()->latest()->get();
     }
 }

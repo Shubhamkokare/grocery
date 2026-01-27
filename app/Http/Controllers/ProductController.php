@@ -129,7 +129,6 @@ public function AddProduct(Request $request)
 public function showProducts($id)
 {
     $category = Category::findOrFail($id);
-
     $products = Product::with('shop')
         ->where('category_id', $id)
         ->get();

@@ -20,16 +20,17 @@ class VendorsTable
                     ->label('vendor Name')
                     ->searchable()
                     ->sortable(),
-                      Tables\Columns\TextColumn::make('location')
-                    ->label('Location')
-                    ->searchable()
-                    ->sortable(),
-                    Tables\Columns\TextColumn::make('account_no')
-                    ->label('Account No')
-                    ->searchable()
-                    ->sortable(),
-                    Tables\Columns\TextColumn::make('number')
+                      
+                    Tables\Columns\TextColumn::make('phone')
                     ->label('Number')
+                    ->searchable()
+                    ->sortable(),
+                     Tables\Columns\TextColumn::make('phone')
+                    ->label('email')
+                    ->searchable()
+                    ->sortable(),
+                     Tables\Columns\TextColumn::make('phone')
+                    ->label('address')
                     ->searchable()
                     ->sortable(),
                     Tables\Columns\TextColumn::make('status')

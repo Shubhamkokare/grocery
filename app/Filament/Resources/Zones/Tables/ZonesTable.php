@@ -15,8 +15,12 @@ class ZonesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('shop.shop_name')
                     ->label('Zone Name')
+                    ->searchable()
+                    ->sortable(),
+                     TextColumn::make('polygon')
+                    ->label('location')
                     ->searchable()
                     ->sortable(),
             ])

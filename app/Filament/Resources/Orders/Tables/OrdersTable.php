@@ -13,6 +13,10 @@ use Filament\Tables\Columns\SelectColumn;
 use App\Models\Delivery_boys;
 use App\Models\Order;
 use App\Models\Customer;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+
+
 
 class OrdersTable
 {
@@ -20,10 +24,10 @@ class OrdersTable
     {
         return $table
             ->columns([
-                TextColumn::make('customer_id')
+                TextColumn::make('customer.name')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('shop_id')
+                TextColumn::make('shop.shop_name')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('subtotal')
@@ -35,6 +39,38 @@ class OrdersTable
                 TextColumn::make('gst_amount')
                     ->numeric()
                     ->sortable(),
+                   TextColumn::make('customer_location')
+    ->label('Location')
+    ->getStateUsing(function ($record) {
+
+        if (!$record->customer || !$record->customer->latitude || !$record->customer->longitude) {
+            return 'N/A';
+        }
+
+        $lat = $record->customer->latitude;
+        $lng = $record->customer->longitude;
+
+        $cacheKey = 'location_'.$lat.'_'.$lng;
+
+        return Cache::remember($cacheKey, 86400, function () use ($lat, $lng) {
+
+            $response = Http::get(
+                'https://maps.googleapis.com/maps/api/geocode/json',
+                [
+                    'latlng' => $lat . ',' . $lng,
+                    'key' => config('services.google.maps_key'),
+                ]
+            );
+
+            $data = $response->json();
+
+            return $data['results'][0]['formatted_address']
+                ?? 'Unknown location';
+        });
+    })
+    ->wrap()
+    ->searchable(),
+
                 TextColumn::make('total_amount')
                     ->numeric()
                     ->sortable(),
@@ -43,11 +79,7 @@ class OrdersTable
     ->options(
         Delivery_boys::all()->pluck('name', 'id')->toArray()
     )
-    ->searchable(),
-
-                TextColumn::make('address_id')
-                    ->numeric()
-                    ->sortable(),
+    ->searchable(),            
                     TextColumn::make('order_status')
                     ->numeric()
                     ->sortable(),
@@ -64,9 +96,7 @@ class OrdersTable
                 //
             ])
             ->recordActions([
-    ViewAction::make(),
-    EditAction::make(),
-
+ 
     Action::make('pay')
         ->label('Pay')
         ->color('success')
@@ -92,7 +122,6 @@ class OrdersTable
             $record->save();
         }),
 ])
-
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),

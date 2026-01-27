@@ -13,14 +13,15 @@ use App\Models\Zone;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Filament\Support\Icons\Heroicon;
 
 class ZoneResource extends Resource
 {
     protected static ?string $model = Zone::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::MapPin;
+    // OR: 'heroicon-o-map-pin'
 
     protected static ?string $recordTitleAttribute = 'zone';
 
@@ -37,13 +38,6 @@ class ZoneResource extends Resource
     public static function table(Table $table): Table
     {
         return ZonesTable::configure($table);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
     }
 
     public static function getPages(): array

@@ -31,5 +31,9 @@ public function deliveryBoy()
     {
         return $this->belongsTo(Delivery_boys::class);
     }
+     public function customer()
+{
+    return $this->belongsTo(Customer::class, 'customer_id');
+}
 
  }

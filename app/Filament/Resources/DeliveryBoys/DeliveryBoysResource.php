@@ -22,7 +22,7 @@ class DeliveryBoysResource extends Resource
 {
     protected static ?string $model = Delivery_boys::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Truck;
 
     protected static ?string $recordTitleAttribute = 'Delivery_boys';
 

@@ -7,6 +7,9 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Table;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables;
+
 
 class ProductsTable
 {
@@ -14,7 +17,33 @@ class ProductsTable
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make('name')
+                    ->label(' Name')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('status')
+                    ->label(' Status')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('mrp')
+                    ->label(' price')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('quantity')
+                    ->label(' Quantity')
+                    ->searchable()
+                    ->sortable(),
+                ImageColumn::make('image')
+                    ->label('Image')
+                    ->disk('public')
+                    ->getStateUsing(fn($record) => $record->image)
+                    ->height(50)
+                    ->width(50)
+                    ->circular(),
+
+
+
             ])
             ->filters([
                 //

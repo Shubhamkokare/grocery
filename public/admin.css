@@ -1,0 +1,22 @@
+/* TEST — MUST APPEAR */
+body {
+    border: 10px solid rgba(34, 51, 99, 0.877) !important;
+}
+
+/* FULL SIDEBAR */
+aside.fi-sidebar,
+.fi-sidebar-nav {
+    background-color: #0887b9de !important;
+}
+
+/* Sidebar header */
+.fi-sidebar-header {
+    background-color: #d6c211 !important;
+}
+
+/* Text & icons */
+.fi-sidebar-item-label,
+.fi-sidebar-item-icon,
+.fi-sidebar-group-label {
+    color: #161515 !important;
+}

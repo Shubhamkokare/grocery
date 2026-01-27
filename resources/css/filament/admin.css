@@ -1,0 +1,19 @@
+body {
+    border: 10px solid red !important;
+}
+
+/* FULL SIDEBAR */
+aside.fi-sidebar,
+.fi-sidebar-nav {
+    background-color: #d69811 !important;
+}
+
+.fi-sidebar-header {
+    background-color: #d6c211 !important;
+}
+
+.fi-sidebar-item-label,
+.fi-sidebar-item-icon,
+.fi-sidebar-group-label {
+    color: #bb1919 !important;
+}

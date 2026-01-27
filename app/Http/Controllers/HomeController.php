@@ -45,6 +45,7 @@ class HomeController extends Controller
             $shops = Shop::all();
             $productCategory = Category::all();
         }
+        
 
         return view('welcome', [
             'Customer' => $customer,
