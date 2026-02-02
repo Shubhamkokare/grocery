@@ -92,7 +92,9 @@ class VendorController extends Controller
             ->where('products.vendor_id', $vendor->id)
             ->sum('order_items.quantity');
          $shops = shop::where('vendor_id', $vendor->id)->count();
-        return view('vendor.dashboard', compact('vendor', 'productCount','soldCount','shops'));
+         $revenue = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','!=','cancelled')->sum('order.total_amount');
+         $totalOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','!=','cancelled')->count();  
+        return view('vendor.dashboard', compact('vendor', 'productCount','soldCount','shops','revenue','totalOrders'));
     }
     public function profile()
     {

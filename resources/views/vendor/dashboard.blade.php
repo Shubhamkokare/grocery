@@ -42,13 +42,13 @@
      <a href="{{ route('vendor.Shops') }}">
         <div class="bg-indigo-100 p-6 rounded-xl shadow">
             <h3 class="text-lg font-semibold text-indigo-700">Total Revenue</h3>
-            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $shops }}</p>
+            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $revenue }}</p>
         </div>
     </a>
     <a href="{{ route('vendor.Shops') }}">
         <div class="bg-indigo-100 p-6 rounded-xl shadow">
             <h3 class="text-lg font-semibold text-indigo-700">Total Orders</h3>
-            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $shops }}</p>
+            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $totalOrders }}</p>
         </div>
     </a>
      <a href="{{ route('vendor.Shops') }}">
