@@ -1,3 +1,9 @@
+
+@extends('layouts.vendor')
+
+@section('title', 'Add Product')
+
+@section('content')
 <!DOCTYPE html>
 <html>
 <head>
@@ -62,3 +68,4 @@
 
 </body>
 </html>
+@endsection

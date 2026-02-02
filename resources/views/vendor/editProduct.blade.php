@@ -1,3 +1,8 @@
+@extends('layouts.vendor')
+
+@section('title', 'Orders')
+
+@section('content')
 <!DOCTYPE html>
 <html>
 <head>
@@ -50,7 +55,7 @@
         <div class="mb-4">
             <label class="font-medium">Shop</label>
             <input type="text" name="shop"
-                   value="{{ $product->shop }}"
+                   value="{{ $product->shop->shop_name }}"
                    class="w-full p-3 border rounded">
         </div>
 
@@ -116,3 +121,4 @@
 
 </body>
 </html>
+@endsection

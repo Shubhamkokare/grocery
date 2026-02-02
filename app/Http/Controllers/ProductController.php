@@ -22,7 +22,8 @@ class ProductController extends Controller
 public function ShowProduct()
 {
     $categories= Category::all();
-   return view('vendor.addproduct',compact('categories'));
+    $vendor =Vendor::where('phone',session('vendor_phone'))->first();
+   return view('vendor.addproduct',compact('categories','vendor'));
 }
 public function AddProduct(Request $request)
 {
@@ -60,14 +61,15 @@ public function AddProduct(Request $request)
             $phone = Session::get('vendor_phone');
         $vendor = Vendor::where('phone', $phone)->firstOrFail();
         $products = Product::where('vendor_id', $vendor->id)->latest()->get();
-    return view('vendor.listproduct', compact('products'));
+    return view('vendor.listproduct', compact('products','vendor'));
    }
    public function editProduct($id)
    {
         $product = Product::findOrFail($id);
         $categories = Category::all();
-
-        return view('vendor.editProduct', compact('product', 'categories'));
+ $phone = Session::get('vendor_phone');
+        $vendor = Vendor::where('phone', $phone)->firstOrFail();
+        return view('vendor.editProduct', compact('product', 'categories','vendor'));
 
    }
        public function DeleteProduct($id)

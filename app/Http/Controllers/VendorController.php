@@ -108,9 +108,12 @@ class VendorController extends Controller
     }
     public function account()
     {
-        $vendor =session::get('vendor_id');
-        $account = Account::where('vendor_id', $vendor)->get();
-        return view('vendor.account',compact('account'));
+        $vendorId =session::get('vendor_id');
+        $phone = session('vendor_phone');
+                $vendor = Vendor::where('phone', $phone)->first();
+
+        $account = Account::where('vendor_id', $vendorId)->get();
+        return view('vendor.account',compact('account' ,'vendor'));
     }
 public function sale()
 {
@@ -123,8 +126,12 @@ public function sale()
         ->with(['items.product'])
         ->latest()
         ->get();
+                $phone = session('vendor_phone');
 
-    return view('vendor.sale', compact('orders'));
+                        $vendor = Vendor::where('phone', $phone)->first();
+
+
+    return view('vendor.sale', compact('orders','vendor'));
 }
  public function updateProfile(Request $request)
     {

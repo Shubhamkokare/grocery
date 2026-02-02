@@ -1,5 +1,8 @@
-@include('vendor.header')
+@extends('layouts.vendor')
 
+@section('title', 'Add Product')
+
+@section('content')
 <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-md">
     <h2 class="text-2xl font-bold mb-6">🧑 Update Profile</h2>
 
@@ -33,3 +36,4 @@
 </main>
 </body>
 </html>
+@endsection
