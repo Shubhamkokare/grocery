@@ -48,7 +48,7 @@ Route::get('/customer/Login',[CustomerController::class,'customerLogin'])->name(
    Route::post('/customer/verify-otp', [CustomerController::class, 'verifyOtp'])->name('customer.verify.otp');
 
 //custome
-Route::middleware('customer')->group(function () {   
+   Route::middleware('customer')->group(function () {   
    Route::get('/products/{id}/products', [ProductController::class, 'showProducts'])->name('category.product');
    Route::get('/shop/{shop_id}/category/{category_id}',  [ProductController::class, 'shopCategoryProducts'])->name('ShopCategoryProduct');
    Route::post('/addtocart',  action: [ProductController::class, 'addToCart'])->name('addtocart');
