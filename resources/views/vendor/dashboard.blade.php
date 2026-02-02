@@ -54,19 +54,19 @@
      <a href="{{ route('vendor.Shops') }}">
         <div class="bg-indigo-100 p-6 rounded-xl shadow">
             <h3 class="text-lg font-semibold text-indigo-700">Pending Orders</h3>
-            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $shops }}</p>
+            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $pendingOrders }}</p>
         </div>
     </a>
      <a href="{{ route('vendor.Shops') }}">
         <div class="bg-indigo-100 p-6 rounded-xl shadow">
-            <h3 class="text-lg font-semibold text-indigo-700">Out Off Delivery </h3>
-            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $shops }}</p>
+            <h3 class="text-lg font-semibold text-indigo-700">Cancelled Delivery </h3>
+            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $cancelledOrders }}</p>
         </div>
     </a>
      <a href="{{ route('vendor.Shops') }}">
         <div class="bg-indigo-100 p-6 rounded-xl shadow">
             <h3 class="text-lg font-semibold text-indigo-700">Delivered </h3>
-            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $shops }}</p>
+            <p class="text-3xl font-bold text-indigo-800 mt-2">{{ $DeliveredOrders }}</p>
         </div>
     </a>
 </div>

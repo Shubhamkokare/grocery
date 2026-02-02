@@ -92,9 +92,12 @@ class VendorController extends Controller
             ->where('products.vendor_id', $vendor->id)
             ->sum('order_items.quantity');
          $shops = shop::where('vendor_id', $vendor->id)->count();
-         $revenue = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','!=','cancelled')->sum('order.total_amount');
-         $totalOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','!=','cancelled')->count();  
-        return view('vendor.dashboard', compact('vendor', 'productCount','soldCount','shops','revenue','totalOrders'));
+         $revenue = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','!=','canceled')->sum('order.total_amount');
+         $totalOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','!=','canceled')->count();  
+         $pendingOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','=','packed')->count();  
+         $DeliveredOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','=','delivered')->count(); 
+         $cancelledOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','=','canceled')->count();   
+        return view('vendor.dashboard', compact('vendor', 'productCount','soldCount','shops','revenue','totalOrders','pendingOrders','DeliveredOrders','cancelledOrders'));
     }
     public function profile()
     {
