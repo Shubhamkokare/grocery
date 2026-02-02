@@ -30,3 +30,7 @@ Route::middleware('customer')->group(function () {
    Route::get('/order-details/{id}',[ProductController::class,'orderDetails'])->name('order.details');
    Route::get('/order-Cancel/{id}',[ProductController::class,'orderCancel'])->name('order.Cancel');
 });
+Route::get('/customer/Login',[CustomerController::class,'customerLogin'])->name('customer.login');
+   Route::get('/customer/register',[CustomerController::class,'customerregister'])->name('customer.register');
+   Route::post('/customer/send-otp', [CustomerController::class, 'sendOtp'])->name('customer.send.otp');
+   Route::post('/customer/verify-otp', [CustomerController::class, 'verifyOtp'])->name('customer.verify.otp');
