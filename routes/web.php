@@ -86,4 +86,5 @@ Route::get('/customer/Login',[CustomerController::class,'customerLogin'])->name(
      Route::get('/delivery_boy/logout', [DeliveryBoyController::class, 'logout'])->name(name: 'delivery.order.status');
      Route::post('/delivery/order/{order}/picked', [DeliveryBoyController::class, 'updateStatus'])->name('delivery.order.picked');    
     Route::post('/delivery/order/{order}/delivered', [DeliveryBoyController::class, 'markDelivered'])->name('delivery.order.delivered');
-    
+   Route::get('/delivery_boy/profile', [DeliveryBoyController::class, 'profile'])->name('delivery_boy.profile');
+

@@ -23,39 +23,44 @@ public function ShowProduct()
 {
     $categories= Category::all();
     $vendor =Vendor::where('phone',session('vendor_phone'))->first();
-   return view('vendor.addproduct',compact('categories','vendor'));
+        $Shop = shop::where('vendor_id',$vendor->id)->get();
+
+   return view('vendor.addproduct',compact('categories','vendor','Shop'));
 }
 public function AddProduct(Request $request)
 {
-         $request->validate([
-            'name'        => 'required|string|max:255',
-            'shop'        => 'required|string|max:255',
-            'mrp_price'   => 'required|numeric',
-            'quantity'    => 'required|numeric',
-            'category_id' => 'required|exists:category,id',
-            'description' => 'nullable|string',
-            'image'       => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ]);
-                $phone = Session::get('vendor_phone');
-                $vendor= Vendor::where('phone',$phone)->first();
-                $imagePath = null;
+    $request->validate([
+        'name'        => 'required|string|max:255',
+        'shop_id'     => 'required|integer',
+        'mrp_price'   => 'required|numeric',
+        'quantity'    => 'required|numeric',
+        'category_id' => 'required|exists:category,id',
+        'description' => 'nullable|string',
+        'image'       => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+    ]);
+
+    $phone  = Session::get('vendor_phone');
+    $vendor = Vendor::where('phone', $phone)->firstOrFail();
+
+    $imagePath = null;
     if ($request->hasFile('image')) {
         $imagePath = $request->file('image')->store('products', 'public');
     }
 
-        Product::create([
-            'name'        => $request->name,
-            'shop'        => $request->shop,
-            'mrp'         => $request->mrp_price,
-            'quantity'    => $request->quantity,
-            'category_id' => $request->category_id,
-            'discription' => $request->description,
-            'vendor_id'   =>  $vendor->id,
-        'image'       => $imagePath,    
-        ]);
+    Product::create([
+        'name'        => $request->name,
+        'shop_id'     => $request->shop_id,
+        'mrp'         => $request->mrp_price,
+        'quantity'    => $request->quantity,
+        'category_id' => $request->category_id,
+        'discription' => $request->description,
+        'vendor_id'   => $vendor->id,
+        'image'       => $imagePath,
+    ]);
 
-        return redirect()->back()->with('success', 'Product added successfully!');
-   }
+    return redirect()->back()->with('success', 'Product added successfully!');
+}
+
    public function productList()
    {
             $phone = Session::get('vendor_phone');

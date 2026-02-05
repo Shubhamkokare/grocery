@@ -6,19 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable =[ 
-    'name',
-    'price',
-    'image',
-    'quantity',
-    'status',
-    'category_id',
-    'discription',
-    'mrp', 
-    'most',
-    'updated_at',
-    'created_at',
-    'vendor_id',
+    protected $fillable = [
+        'name',
+        'shop_id',
+        'price',
+        'mrp',
+        'image',
+        'quantity',
+        'status',
+        'category_id',
+        'discription',
+        'vendor_id',
     ];
         
 public function carts()
@@ -29,4 +27,13 @@ public function carts()
     {
         return $this->belongsTo(shop::class);
     }
+    public function material()
+{
+    return $this->belongsTo(RawMaterials::class);
+}
+ public function category()
+{
+    return $this->belongsTo(Category::class);
+}
+
 }

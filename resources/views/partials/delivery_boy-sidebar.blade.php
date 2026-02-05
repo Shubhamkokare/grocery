@@ -25,28 +25,28 @@
     <ul class="space-y-3">
 
         <li>
-            <a href="{{ route('vendor.dashboard') }}"
+            <a href="#"
                class="block px-4 py-2 rounded-lg hover:bg-white/20">
                 Dashboard
             </a>
         </li>
 
         <li>
-            <a href="{{ route('product.list') }}"
+            <a href="#"
                class="block px-4 py-2 rounded-lg hover:bg-white/20">
                 My Orders
             </a>
         </li>
 
         <li>
-            <a href="{{ route('show.product') }}"
+            <a href="#"
                class="block px-4 py-2 rounded-lg hover:bg-white/20">
                 My Account
             </a>
         </li>
 
         <li>
-            <a href="{{ route('vendor.profile') }}"
+            <a href="{{ route('delivery_boy.profile') }}"
                class="block px-4 py-2 rounded-lg hover:bg-white/20">
                 Update Profile
             </a>
@@ -55,7 +55,7 @@
      
 
         <li>
-            <a href="{{ route('vendor.logout') }}"
+            <a href="#"
                class="block px-4 py-2 rounded-lg hover:bg-red-500/30">
                 Logout
             </a>

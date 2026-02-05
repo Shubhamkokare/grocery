@@ -27,13 +27,19 @@
                 <input type="file" name="image" required
                        class="w-full mt-1 p-3 border rounded-lg">
             </div>
+<div class="mb-4">
+    <label class="block font-medium">Shop</label>
+    <select name="shop_id" required
+            class="w-full mt-1 p-3 border rounded-lg">
+        <option value="">-- Select Shop --</option>
+        @foreach($Shop as $shop)
+            <option value="{{ $shop->id }}">
+                {{ $shop->shop_name }}
+            </option>
+        @endforeach
+    </select>
+</div>
 
-            <!-- Shop Name -->
-            <div class="mb-4">
-                <label class="block font-medium">Shop Name</label>
-                <input type="text" name="shop" required
-                       class="w-full mt-1 p-3 border rounded-lg">
-            </div>
 
             <!-- Price + Quantity -->
             <div class="grid grid-cols-2 gap-4 mb-4">

@@ -1,22 +1,35 @@
 <?php
 
-    namespace App\Models;
+namespace App\Models;
 
-    use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Model;
 
-    class Account extends Model
+class Account extends Model
+{
+    protected $table = 'Account';
+
+    protected $fillable = [
+        'amount',
+        'vendor_id',
+        'saler_id',
+        'delivery_boy_id',
+        'created_at',
+        'updated_at',
+
+
+
+    ];
+    public function vendor()
     {
-            protected $table = 'Account';
-
-        protected $fillable = [
-            'Amount',
-            'vendor_id',
-            'customer_id',
-            'status',
-            'created_at',
-            'updated_at',
-            
-            
-
-        ];
+        return $this->belongsTo(Vendor::class);
     }
+    public function delivery_boy()
+    {
+        return $this->belongsTo(Delivery_boys::class);
+    }
+    public function salers()
+    {
+        return $this->belongsTo(Salers::class);
+    }
+
+}

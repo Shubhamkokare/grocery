@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\DB;
 
 
 class VendorController extends Controller
-
 {
     public function login()
     {
@@ -52,7 +51,7 @@ class VendorController extends Controller
     public function verifyOtp(Request $request)
     {
         $otp = $request->input('otp');
-        
+
         if (!$otp || $otp != Session::get('vendor_otp')) {
             return response()->json(['status' => 'error', 'msg' => 'OTP mismatch']);
         }
@@ -87,17 +86,17 @@ class VendorController extends Controller
     public function dashboard()
     {
         $vendor = \App\Models\Vendor::find(session('vendor_id'));
-            $productCount = Product::where('vendor_id', $vendor->id)->count();
-            $soldCount = Order_items::join('products', 'order_items.product_id', '=', 'products.id')
+        $productCount = Product::where('vendor_id', $vendor->id)->count();
+        $soldCount = Order_items::join('products', 'order_items.product_id', '=', 'products.id')
             ->where('products.vendor_id', $vendor->id)
             ->sum('order_items.quantity');
-         $shops = shop::where('vendor_id', $vendor->id)->count();
-         $revenue = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','!=','canceled')->sum('order.total_amount');
-         $totalOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','!=','canceled')->count();  
-         $pendingOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','=','packed')->count();  
-         $DeliveredOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','=','delivered')->count(); 
-         $cancelledOrders = Order::join('shops','shops.id','=','order.shop_id')->where('shops.vendor_id',$vendor->id)->where('order.order_status','=','canceled')->count();   
-        return view('vendor.dashboard', compact('vendor', 'productCount','soldCount','shops','revenue','totalOrders','pendingOrders','DeliveredOrders','cancelledOrders'));
+        $shops = shop::where('vendor_id', $vendor->id)->count();
+        $revenue = Order::join('shops', 'shops.id', '=', 'order.shop_id')->where('shops.vendor_id', $vendor->id)->where('order.order_status', '!=', 'canceled')->sum('order.total_amount');
+        $totalOrders = Order::join('shops', 'shops.id', '=', 'order.shop_id')->where('shops.vendor_id', $vendor->id)->where('order.order_status', '!=', 'canceled')->count();
+        $pendingOrders = Order::join('shops', 'shops.id', '=', 'order.shop_id')->where('shops.vendor_id', $vendor->id)->where('order.order_status', '=', 'packed')->count();
+        $DeliveredOrders = Order::join('shops', 'shops.id', '=', 'order.shop_id')->where('shops.vendor_id', $vendor->id)->where('order.order_status', '=', 'delivered')->count();
+        $cancelledOrders = Order::join('shops', 'shops.id', '=', 'order.shop_id')->where('shops.vendor_id', $vendor->id)->where('order.order_status', '=', 'canceled')->count();
+        return view('vendor.dashboard', compact('vendor', 'productCount', 'soldCount', 'shops', 'revenue', 'totalOrders', 'pendingOrders', 'DeliveredOrders', 'cancelledOrders'));
     }
     public function profile()
     {
@@ -105,7 +104,7 @@ class VendorController extends Controller
 
         return view('vendor.profile', compact('vendor'));
     }
-     public function logout()
+    public function logout()
     {
         session()->forget(['vendor_id', 'vendor_phone']);
 
@@ -113,32 +112,30 @@ class VendorController extends Controller
     }
     public function account()
     {
-        $vendorId =session::get('vendor_id');
+        $vendorId = session::get('vendor_id');
         $phone = session('vendor_phone');
-                $vendor = Vendor::where('phone', $phone)->first();
+        $vendor = Vendor::where('phone', $phone)->first();
 
-        $account = Account::where('vendor_id', $vendorId)->get();
-        return view('vendor.account',compact('account' ,'vendor'));
+    $totalAmount = Order::join('shops', 'shops.id', '=', 'order.shop_id')
+        ->where('shops.vendor_id', $vendorId)
+        ->sum('order.total_amount'); 
+                return view('vendor.account', compact('totalAmount', 'vendor'));
     }
-public function sale()
-{
-    $vendorId = Session::get('vendor_id');
-
-    $orders = Order::where('order_status', 'placed')
-        ->whereHas('items.product', function ($query) use ($vendorId) {
-            $query->where('vendor_id', $vendorId);
-        })
-        ->with(['items.product'])
-        ->latest()
-        ->get();
-                $phone = session('vendor_phone');
-
-                        $vendor = Vendor::where('phone', $phone)->first();
-
-
-    return view('vendor.sale', compact('orders','vendor'));
-}
- public function updateProfile(Request $request)
+    public function sale()
+    {
+        $vendorId = Session::get('vendor_id');
+        $orders = Order::where('order_status', 'placed')
+            ->whereHas('items.product', function ($query) use ($vendorId) {
+                $query->where('vendor_id', $vendorId);
+            })
+            ->with(['items.product'])
+            ->latest()
+            ->get();
+        $phone = session('vendor_phone');
+        $vendor = Vendor::where('phone', $phone)->first();
+        return view('vendor.sale', compact('orders', 'vendor'));
+    }
+    public function updateProfile(Request $request)
     {
         // Validate form input
         $request->validate([
@@ -148,133 +145,132 @@ public function sale()
         ]);
 
         $vendor = \App\Models\Vendor::find(session('vendor_id'));
-         
+
         if (!$vendor) {
             return redirect()->back()->with('error', 'Vendor not found.');
         }
-        if($vendor->phone== $request->phone)
-        {
-        // Update vendor data
-        $vendor->name = $request->name;
-        $vendor->email = $request->email;
-        $vendor->phone = $request->phone;
-        $vendor->save();
-        
-        // update session name so navbar shows updated info
-        session(['vendor_name' => $vendor->name]);
+        if ($vendor->phone == $request->phone) {
+            // Update vendor data
+            $vendor->name = $request->name;
+            $vendor->email = $request->email;
+            $vendor->phone = $request->phone;
+            $vendor->save();
 
-        return redirect()->back()->with('success', 'Profile updated successfully!');
+            // update session name so navbar shows updated info
+            session(['vendor_name' => $vendor->name]);
+
+            return redirect()->back()->with('success', 'Profile updated successfully!');
         }
-        $otp="999999";
+        $otp = "999999";
         Session::put('vendor_otp', $otp);
-        
-      
- 
-    Session::put('pending_profile_update', [
-        'name'  => $request->name,
-        'email' => $request->email,
-        'phone' => $request->phone,
-    ]);
-           return redirect()->route('vendor.verify.phone')->with('success', 'OTP sent to your new mobile number');
-    /*
-      $curl = curl_init();
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => 'https://wpbot.in/api/whatsapp-web/send-message',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => array(
-                'app_key' => 'dd3a4242-a3e2-4337-9cbd-5d0512783069',
-                'auth_key' => 'Mtcba0mIr6nHjC3usAQr0RFkjs3OWJea2',
-                'to' => '91' . $request->phone,
-                'message' => "Your OTP is: $otp",
-            ),
-        ));
 
-        curl_exec($curl);
-        curl_close($curl);
 
-        return response()->json(['status' => 'sent']);
-    */
+
+        Session::put('pending_profile_update', [
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+        ]);
+        return redirect()->route('vendor.verify.phone')->with('success', 'OTP sent to your new mobile number');
+        /*
+          $curl = curl_init();
+            curl_setopt_array($curl, array(
+                CURLOPT_URL => 'https://wpbot.in/api/whatsapp-web/send-message',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => array(
+                    'app_key' => 'dd3a4242-a3e2-4337-9cbd-5d0512783069',
+                    'auth_key' => 'Mtcba0mIr6nHjC3usAQr0RFkjs3OWJea2',
+                    'to' => '91' . $request->phone,
+                    'message' => "Your OTP is: $otp",
+                ),
+            ));
+
+            curl_exec($curl);
+            curl_close($curl);
+
+            return response()->json(['status' => 'sent']);
+        */
     }
     public function markAsPacked(Order $order)
-{
-    if ($order->order_status !== 'placed') {
-        return back()->with('error', 'Order already processed');
+    {
+        if ($order->order_status !== 'placed') {
+            return back()->with('error', 'Order already processed');
+        }
+
+        $order->update([
+            'order_status' => 'packed'
+        ]);
+
+        return back()->with('success', 'Order marked as packed');
     }
 
-    $order->update([
-        'order_status' => 'packed'
-    ]);
-
-    return back()->with('success', 'Order marked as packed');
-}
 
 
+    public function saleproduct(Request $request)
+    {
+        $vendor = \App\Models\Vendor::find(session('vendor_id'));
 
-public function saleproduct(Request $request)
-{
-    $vendor = \App\Models\Vendor::find(session('vendor_id'));
+        $productCount = Product::where('vendor_id', $vendor->id)->count();
 
-    $productCount = Product::where('vendor_id', $vendor->id)->count();
-
-    $query = Order_items::select(
+        $query = Order_items::select(
             'product_id',
             DB::raw('SUM(quantity) as total_quantity'),
             DB::raw('SUM(total) as total_amount')
         )
-        ->whereHas('product', function ($q) use ($vendor) {
-            $q->where('vendor_id', $vendor->id);
-        });
+            ->whereHas('product', function ($q) use ($vendor) {
+                $q->where('vendor_id', $vendor->id);
+            });
 
-    // ✅ DATE FILTER
-    if ($request->filled('start_date') && $request->filled('end_date')) {
-        $query->whereBetween('created_at', [
-            $request->start_date . ' 00:00:00',
-            $request->end_date . ' 23:59:59'
-        ]);
+        // ✅ DATE FILTER
+        if ($request->filled('start_date') && $request->filled('end_date')) {
+            $query->whereBetween('created_at', [
+                $request->start_date . ' 00:00:00',
+                $request->end_date . ' 23:59:59'
+            ]);
+        }
+
+        $orderItems = $query
+            ->groupBy('product_id')
+            ->with('product')
+            ->get();
+
+        return view('vendor.salereport', compact(
+            'vendor',
+            'productCount',
+            'orderItems'
+        ));
     }
 
-    $orderItems = $query
-        ->groupBy('product_id')
-        ->with('product')
-        ->get();
+    public function ShopList(Request $request)
+    {
+        $vendor = Vendor::where('id', session('vendor_id'))->first();
 
-    return view('vendor.salereport', compact(
-        'vendor',
-        'productCount',
-        'orderItems'
-    ));
-}
+        $startDate = $request->start_date;
+        $endDate = $request->end_date;
 
-public function ShopList(Request $request)
-{
-    $vendor = Vendor::where('id', session('vendor_id'))->first();
+        $shops = Shop::leftJoin('order', 'shops.id', '=', 'order.shop_id')
+            ->where('shops.vendor_id', $vendor->id)
+            ->when($startDate && $endDate, function ($query) use ($startDate, $endDate) {
+                $query->whereBetween(DB::raw('DATE(order.created_at)'), [
+                    $startDate,
+                    $endDate
+                ]);
+            })
+            ->select(
+                'shops.id',
+                'shops.shop_name',
+                DB::raw('COALESCE(SUM(order.total_amount), 0) as total_sale_amount')
+            )
+            ->groupBy('shops.id', 'shops.shop_name')
+            ->get();
 
-    $startDate = $request->start_date;
-    $endDate   = $request->end_date;
-
-    $shops = Shop::leftJoin('order', 'shops.id', '=', 'order.shop_id')
-        ->where('shops.vendor_id', $vendor->id)
-        ->when($startDate && $endDate, function ($query) use ($startDate, $endDate) {
-            $query->whereBetween(DB::raw('DATE(order.created_at)'), [
-                $startDate,
-                $endDate
-            ]);
-        })
-        ->select(
-            'shops.id',
-            'shops.shop_name',
-            DB::raw('COALESCE(SUM(order.total_amount), 0) as total_sale_amount')
-        )
-        ->groupBy('shops.id', 'shops.shop_name')
-        ->get();
-
-    return view('vendor.shoplist', compact(
-        'vendor',
-        'shops',
-        'startDate',
-        'endDate'
-    ));
-}
+        return view('vendor.shoplist', compact(
+            'vendor',
+            'shops',
+            'startDate',
+            'endDate'
+        ));
+    }
 
 }

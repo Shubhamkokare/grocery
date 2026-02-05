@@ -31,81 +31,87 @@
                 </thead>
 
                 <!-- Table Body -->
-                <tbody class="divide-y">
+              <tbody class="divide-y">
 
-                    @foreach ($orders as $order)
-                        <tr class="hover:bg-gray-50 align-top">
+@foreach ($orders as $order)
+    @foreach ($order->items as $item)
 
-                            <!-- Order ID -->
-                            <td class="px-4 py-4 font-semibold text-gray-800">
-                                #{{ $order->id }}
-                            </td>
+        <tr class="hover:bg-gray-50 align-top">
 
-                            <!-- Items -->
-                            <td class="px-4 py-4">
-                                <div class="space-y-3">
-                                    @foreach ($order->items as $item)
-                                        <div class="flex items-center gap-3">
-                                            <img src="{{ asset($item->product->image) }}" class="h-10 w-10 rounded-lg object-cover">
+            <!-- Order ID -->
+            <td class="px-4 py-4 font-semibold text-gray-800">
+                #{{ $order->id }}
+            </td>
 
-                                            <div>
-                                                <p class="font-medium text-gray-800">
-                                                    {{ $item->product->name }}
-                                                </p>
+            <!-- Item -->
+            <td class="px-4 py-4">
+                <div class="flex items-center gap-3">
+                    <img
+                        src="{{ asset('storage/' . $item->product->image) }}"
+                        class="h-10 w-10 rounded-lg object-cover"
+                        alt="{{ $item->product->name }}"
+                    >
 
-                                            </div>
-                                            </span>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </td>
-                            <td class="px-4 py-4 font-semibold text-gray-800">
-                                {{ $item->price }}
-                            </td>
-                            <!-- Order Total -->
-                            <td class="px-4 py-4 text-center font-semibold">
-                                {{ $item->quantity }}
-                            </td>
-                            <td class="px-4 py-4 text-center font-semibold">
-                                ₹{{ $item->total }}
-                            </td>
+                    <div>
+                        <p class="font-medium text-gray-800">
+                            {{ $item->product->name }}
+                        </p>
+                    </div>
+                </div>
+            </td>
 
+            <!-- Price -->
+            <td class="px-4 py-4 text-center font-semibold">
+                ₹{{ $item->price }}
+            </td>
 
-                            <!-- Status -->
-                            <td class="px-4 py-4 text-center">
-                                <span class="px-3 py-1 rounded-full text-xs font-medium
-                                        @if($order->order_status === 'placed')
-                                            bg-yellow-100 text-yellow-700
-                                        @elseif($order->order_status === 'packed')
-                                            bg-blue-100 text-blue-700
-                                        @else
-                                            bg-green-100 text-green-700
-                                        @endif
-                                    ">
-                                    {{ ucfirst($order->order_status) }}
-                                </span>
-                            </td>
+            <!-- Quantity -->
+            <td class="px-4 py-4 text-center font-semibold">
+                {{ $item->quantity }}
+            </td>
 
+            <!-- Total -->
+            <td class="px-4 py-4 text-center font-semibold">
+                ₹{{ $item->total }}
+            </td>
 
-                            <!-- Action -->
-                            <td class="px-4 py-4 text-center">
-                                @if($order->order_status === 'placed')
-                                    <form action="{{ route('vendor.order.pack', $order->id) }}" method="POST">
-                                        @csrf
-                                        <button type="submit"
-                                            class="bg-green-600 hover:bg-green-700 text-white px-4 py-1 rounded-lg text-xs">
-                                            Mark Packed
-                                        </button>
-                                    </form>
-                                @else
-                                    <span class="text-gray-400 text-xs">—</span>
-                                @endif
-                            </td>
+            <!-- Status -->
+            <td class="px-4 py-4 text-center">
+                <span class="px-3 py-1 rounded-full text-xs font-medium
+                    @if($order->order_status === 'placed')
+                        bg-yellow-100 text-yellow-700
+                    @elseif($order->order_status === 'packed')
+                        bg-blue-100 text-blue-700
+                    @else
+                        bg-green-100 text-green-700
+                    @endif
+                ">
+                    {{ ucfirst($order->order_status) }}
+                </span>
+            </td>
 
-                        </tr>
-                    @endforeach
+            <!-- Action -->
+            <td class="px-4 py-4 text-center">
+                @if($order->order_status === 'placed')
+                    <form action="{{ route('vendor.order.pack', $order->id) }}" method="POST">
+                        @csrf
+                        <button type="submit"
+                            class="bg-green-600 hover:bg-green-700 text-white px-4 py-1 rounded-lg text-xs">
+                            Mark Packed
+                        </button>
+                    </form>
+                @else
+                    <span class="text-gray-400 text-xs">—</span>
+                @endif
+            </td>
 
-                </tbody>
+        </tr>
+
+    @endforeach
+@endforeach
+
+</tbody>
+
             </table>
         </div>
 
