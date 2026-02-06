@@ -15,29 +15,54 @@ class AccountsTable
     {
         return $table
             ->columns([
+
+                // 💰 Amount
                 TextColumn::make('amount')
-                    ->numeric()
+                    ->label('Amount')
+                    ->money('INR')
                     ->sortable(),
-                TextColumn::make('vendor_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('saler_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('delivery_boy_id')
-                    ->numeric()
-                    ->sortable(),
+
+                // 👤 Name (Vendor / Saler / Delivery Boy)
+                TextColumn::make('person_name')
+                    ->label('Name')
+                    ->getStateUsing(function ($record) {
+                        return $record->vendor?->name
+                            ?? $record->saler?->seler_name
+                            ?? $record->delivery_boy?->name
+                            ?? '-';
+                    })
+                    ->searchable(),
+
+                // 🏷️ Role column
+                TextColumn::make('role')
+                    ->label('Role')
+                    ->badge()
+                    ->getStateUsing(function ($record) {
+                        if ($record->vendor_id) {
+                            return 'Vendor';
+                        }
+
+                        if ($record->saler_id) {
+                            return 'Saler';
+                        }
+
+                        if ($record->delivery_boy_id) {
+                            return 'Delivery Boy';
+                        }
+
+                        return '-';
+                    })
+                    ->colors([
+                        'success' => 'Vendor',
+                        'warning' => 'Saler',
+                        'info'    => 'Delivery Boy',
+                    ]),
+
+                // 📅 Date
                 TextColumn::make('created_at')
-                    ->date()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->date()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->filters([
-                //
+                    ->label('Date')
+                    ->date('d M Y')
+                    ->sortable(),
             ])
             ->recordActions([
                 ViewAction::make(),

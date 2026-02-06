@@ -15,7 +15,7 @@ class ProductStocksTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('product.name')
                     ->label('Product Name')
                     ,
                  TextColumn::make('quantity')
