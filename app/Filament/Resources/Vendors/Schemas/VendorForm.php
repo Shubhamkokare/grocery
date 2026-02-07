@@ -15,19 +15,23 @@ class VendorForm
             ->components([
                 TextInput::make('name')
                     ->required()
-                    ->numeric(),
+                    ,
                     TextInput::make('location')
                     ->required()
-                    ->numeric(),
-                     TextInput::make('account_no')
-                    ->required()
-                    ->numeric(),
+                    ,
+                    
                     TextInput::make('phone')
                     ->required()
                     ->numeric(),
                     TextInput::make('status')
                     ->required()
-                    ->numeric(),
+                    ,
+                    TextInput::make('addhar_number')
+                    ->required()
+                    ->columnSpanFull(),
+                    TextInput::make('account_number')
+                    ->required()
+                    ->columnSpanFull(),
             ]);
             
     }

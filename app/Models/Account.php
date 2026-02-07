@@ -15,6 +15,7 @@ class Account extends Model
         'delivery_boy_id',
         'created_at',
         'updated_at',
+        'payment_type',
 
 
 
@@ -29,7 +30,7 @@ class Account extends Model
     }
     public function salers()
     {
-        return $this->belongsTo(Salers::class);
+        return $this->belongsTo(Salers::class,'saler_id');
     }
 
 }

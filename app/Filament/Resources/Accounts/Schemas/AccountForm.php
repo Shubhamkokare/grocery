@@ -18,6 +18,17 @@ class AccountForm
                     ->required()
                     ->numeric(),
 
+                // ✅ Payment Type
+                Select::make('payment_type')
+                    ->label('Payment Type')
+                    ->options([
+                        'online' => 'Online',
+                        'cash'   => 'Cash',
+                    ])
+                    ->required()
+                    ->native(false)
+                    ->columnSpanFull(),
+
                 // ✅ Vendor
                 Select::make('vendor_id')
                     ->label('Vendor')

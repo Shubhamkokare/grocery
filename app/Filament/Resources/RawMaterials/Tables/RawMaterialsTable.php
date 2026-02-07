@@ -8,6 +8,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Filament\Tables\Columns\ToggleColumn;
+
 
 class RawMaterialsTable
 {
@@ -19,10 +21,11 @@ class RawMaterialsTable
                     ->label('Name')
                     ->searchable()
                     ->sortable(),
-                    TextColumn::make('status')
+                   ToggleColumn::make('status')
                     ->label('Status')
-                    ->searchable()
-                    ->sortable(),
+                    ->onColor('success')
+                    ->offColor('danger'),
+
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

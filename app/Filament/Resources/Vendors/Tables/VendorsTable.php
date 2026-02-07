@@ -18,7 +18,6 @@ class VendorsTable
             ->columns([
                 Tables\Columns\TextColumn::make('name')
                     ->label('vendor Name')
-                    ->searchable()
                     ->sortable(),
                       
                     Tables\Columns\TextColumn::make('phone')
@@ -35,6 +34,14 @@ class VendorsTable
                     ->sortable(),
                     Tables\Columns\TextColumn::make('status')
                     ->label('Status')
+                    ->searchable()
+                    ->sortable(),
+                    Tables\Columns\TextColumn::make('addhar_number')
+                    ->label('Addhar Number')
+                    ->searchable()
+                    ->sortable(),
+                     Tables\Columns\TextColumn::make('account_number')
+                    ->label('Account Number')
                     ->searchable()
                     ->sortable(),
             ])

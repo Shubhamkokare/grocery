@@ -13,5 +13,7 @@ class vendor extends Model
        'account_no',
        'phone',
        'status',
+       'account_number',
+       'addhar_number',
     ];
 }

@@ -1,4 +1,5 @@
 <?php
+use App\Models\Setting;
 
 if (!function_exists('pointInPolygon')) {
 
@@ -34,5 +35,15 @@ if (!function_exists('pointInPolygon')) {
         }
 
         return $inside;
+    }
+}
+
+if (! function_exists('setting')) {
+    function setting($key, $default = null) {
+        return cache()->remember(
+            "setting_{$key}",
+            3600,
+            fn () => Setting::where('key', $key)->value('value') ?? $default
+        );
     }
 }

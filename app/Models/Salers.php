@@ -14,6 +14,8 @@
             'address',
             'status',
             'created_at',
-            'updated_at',                    
+            'updated_at',  
+             'account_number',
+            'addhar_number',                  
         ];
     }

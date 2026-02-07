@@ -8,6 +8,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Filament\Tables\Columns\ToggleColumn;
 
 class SalersTable
 {
@@ -27,8 +28,17 @@ class SalersTable
                     ->label(' Address')
                     ->searchable()
                     ->sortable(),
-                 TextColumn::make('status')
-                    ->label(' Status')
+                ToggleColumn::make('status')
+                    ->label('Status')
+                    ->onColor('success')
+                    ->offColor('danger'),
+
+                     TextColumn::make('addhar_number')
+                    ->label('Addhar Number')
+                    ->searchable()
+                    ->sortable(),
+                     TextColumn::make('account_number')
+                    ->label('Account Number')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('created_at')

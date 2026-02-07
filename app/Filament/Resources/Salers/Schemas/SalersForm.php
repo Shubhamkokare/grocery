@@ -23,6 +23,12 @@ class SalersForm
                 Textarea::make('address')
                     ->required()
                     ->columnSpanFull(),
+                     Textarea::make('addhar_number')
+                    ->required()
+                    ->columnSpanFull(),
+                    Textarea::make('account_number')
+                    ->required()
+                    ->columnSpanFull(),
             ]);
     }
 }

@@ -2,11 +2,11 @@
 
 namespace App\Filament\Resources\Orders\Tables;
 use Filament\Actions\Action;
+use App\Filament\Pages\OrderItems;
 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\SelectColumn;
@@ -96,7 +96,14 @@ class OrdersTable
                 //
             ])
             ->recordActions([
- 
+     Action::make('view')
+        ->label('View')
+        ->icon('heroicon-o-eye')
+        ->color('primary')
+        ->url(fn (Order $record) =>
+            OrderItems::getUrl(['record' => $record->id])
+        ),
+
     Action::make('pay')
         ->label('Pay')
         ->color('success')

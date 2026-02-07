@@ -57,7 +57,9 @@ class AccountsTable
                         'warning' => 'Saler',
                         'info'    => 'Delivery Boy',
                     ]),
-
+ TextColumn::make('payment_type')
+                    ->label('Payment Type')
+                    ->sortable(),
                 // 📅 Date
                 TextColumn::make('created_at')
                     ->label('Date')

@@ -7,6 +7,7 @@ use App\http\Controllers\CustomerController;
 use App\http\Controllers\HomeController;
 use App\http\Controllers\PaymentController;
 use App\http\Controllers\DeliveryBoyController;
+use App\Http\Controllers\InvoiceController;
 
 
 Route::get('/',[HomeController::class,'index'])->name('home');
@@ -88,3 +89,6 @@ Route::get('/customer/Login',[CustomerController::class,'customerLogin'])->name(
     Route::post('/delivery/order/{order}/delivered', [DeliveryBoyController::class, 'markDelivered'])->name('delivery.order.delivered');
    Route::get('/delivery_boy/profile', [DeliveryBoyController::class, 'profile'])->name('delivery_boy.profile');
 
+//admin
+Route::get('/invoice/print/{id}', [InvoiceController::class, 'print'])->name('invoice.print');
+Route::get('/invoice/pdf/{id}', [InvoiceController::class, 'download'])->name('invoice.pdf');
